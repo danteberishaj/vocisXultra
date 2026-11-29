@@ -6,8 +6,10 @@ import type { Dictionary } from "@/dictionaries/en";
 export function Welcome({ dict }: { dict: Dictionary }) {
   const [opening, ...rest] = dict.welcome.body;
 
+  // Shorter bottom padding: the Ensemble photograph follows directly,
+  // and the last news item already ends with its own spacing.
   return (
-    <Section id="welcome">
+    <Section id="welcome" className="pb-[clamp(2rem,6vh,4rem)]">
       {/* Lede and its supporting detail read as one unit: the statement anchors
           the left, the detail stacks in a narrower column beside it, tops
           aligned. Deliberately not CSS multi-column — that is for continuous

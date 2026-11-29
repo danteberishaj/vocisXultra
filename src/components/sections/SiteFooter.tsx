@@ -98,10 +98,12 @@ export function SiteFooter({ dict }: { dict: Dictionary }) {
               <p className="mt-4 font-sans text-xs text-faint">{c.impressum.responsible}</p>
             </div>
             <div className="lg:text-right">
-              <p className="text-xl text-ink">
-                <Wordmark />
-              </p>
-              <p className="mt-2 text-base text-faint italic">{dict.footer.meaning}</p>
+              {/* Logo and tagline centre on each other; the pair as a whole
+                  still follows the column's alignment (left, right on lg). */}
+              <div className="inline-flex flex-col items-center text-center">
+                <Wordmark variant="full" placement="footer" />
+                <p className="mt-2 text-base text-faint italic">{dict.footer.meaning}</p>
+              </div>
               <p className="mt-6 font-sans text-xs text-faint">
                 © {year} vocisXultra · {dict.footer.rights}
               </p>

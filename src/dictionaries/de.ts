@@ -15,11 +15,11 @@ export const de: Dictionary = {
     heroImageAlt:
       "Ein heller moderner Konzertsaal bei Tageslicht — eine leere Bühne aus hellem Holz mit Notenpulten und einem Flügel unter hohen Fenstern",
     rehearsalImageAlt:
-      "Sängerinnen und Sänger in Alltagskleidung von hinten an Notenpulten in einem hellen Probenraum mit raumhohen Fenstern",
+      "Das vocisXultra Vokalensemble singt aus schwarzen Notenmappen in der Kathedrale von Prishtina, die Frauen vorne, die Männer dahinter",
     scoreImageAlt:
       "Eine aufgeschlagene Chorpartitur auf einem weißen Tisch in weichem Tageslicht, ein Bleistift liegt auf der Seite",
     conductorImageAlt:
-      "Die erhobenen Hände eines Dirigenten mit Taktstock vor einem hellen, sanft unscharfen Konzertsaal",
+      "Emanuel Mates dirigiert in der Kathedrale von Prishtina, beide Hände zum Chor erhoben, hinter ihm das Publikum",
     directorImageAlt:
       "Emanuel Mates am Orgelspieltisch, vor ihm eine aufgeschlagene Partitur",
     welcomeImageAlt:
@@ -74,9 +74,9 @@ export const de: Dictionary = {
         text: "Sängerinnen und Sänger treten der Gründungsbesetzung bei. Interessierte Stimmen sind herzlich eingeladen zu schreiben.",
       },
       {
-        date: "Saison · in Vorbereitung",
-        title: "Die erste Konzertsaison wird vorbereitet",
-        text: "Sorgfältig kuratierte Reisen durch sechs Jahrhunderte Vokalmusik. Ankündigungen folgen hier.",
+        date: "Saison · 2026",
+        title: "Die erste Saison hat begonnen",
+        text: "Nach einem ersten Konzert in der Kathedrale von Prishtina im November kehrt das Ensemble am 5. Dezember mit Harmonium 1897 in der Kathedrale von Prizren zurück.",
       },
     ],
   },
@@ -305,11 +305,68 @@ export const de: Dictionary = {
       emptyTitle: "Die erste Saison wird gerade geschrieben.",
       emptyText: "Termine und Programme erscheinen hier, sobald die Eröffnungssaison Gestalt annimmt.",
       follow: "Dem Weg folgen",
+      performersLabel: "Mitwirkende",
+      concerts: [
+        {
+          date: "2026-12-05T19:00",
+          dateLabel: "5. Dezember 2026 · 19:00 Uhr",
+          venue: "Kathedrale von Prizren",
+          admission: "Eintritt frei",
+          title: "Harmonium 1897",
+          subtitle: "Ein königliches Geschenk für Prizren und Kosovo",
+          text: [
+            "Ein Abend, der dem historischen Kotykiewicz-Harmonium von 1897 gewidmet ist — einem königlichen Geschenk Seiner Kaiserlichen und Königlichen Apostolischen Majestät, Kaiser Franz Joseph I., an Prizren.",
+            "Mit europäischer und albanischer Chormusik möchte das Konzert das öffentliche Bewusstsein für dieses bemerkenswerte Instrument, seine historische Bedeutung und die Wichtigkeit seiner Restaurierung und Erhaltung erneuern.",
+          ],
+          partner:
+            "In Zusammenarbeit mit der Botschaft von Ungarn in Prishtina und der Kathedrale von Prizren, mit Unterstützung der Gemeinde Prizren.",
+          performers: [
+            { name: "vocisXultra Vokalensemble", role: "" },
+            { name: "Antonio Gashi", role: "Besonderer Gast, Violoncello" },
+            { name: "Martina Lekaj", role: "Sopran" },
+            { name: "Auron Deva", role: "Countertenor" },
+            { name: "Zsuzsanna Gyurina Dux", role: "Flöte" },
+            { name: "Magdalena Sedaj", role: "Klavier" },
+            { name: "Emanuel Mates", role: "Künstlerischer Leiter & Dirigent" },
+          ],
+          tagline: "Die Vergangenheit bewahren. Den Klang wiederherstellen. Dem Erbe eine Zukunft geben.",
+          poster: "/images/concerts/harmonium-1897-poster.webp",
+          posterAlt:
+            "Konzertplakat für Harmonium 1897: das Kotykiewicz-Harmonium von 1897 vor warmem cremefarbenem Hintergrund, unter den Logos der Ungarischen Botschaft in Prishtina, von vocisXultra und der Kathedrale von Prizren, mit der Ankündigung des Konzerts am 5. Dezember 2026 um 19:00 Uhr in der Kathedrale von Prizren, Eintritt frei",
+        },
+      ],
     },
     past: {
       heading: "Vergangene Konzerte",
       emptyTitle: "Das Archiv nimmt Gestalt an.",
       emptyText: "Konzerte und Kooperationen werden hier veröffentlicht, während das Archiv wächst.",
+      performersLabel: "Mitwirkende",
+      programmeLabel: "Programm",
+      concerts: [
+        {
+          date: "2026-11-03",
+          dateLabel: "3. November 2026",
+          venue: "Kathedrale von Prishtina",
+          title: "70 Jahre Ungarische Revolution von 1956",
+          subtitle: "Ein Abend der Musik, der Erinnerung und der Hoffnung.",
+          text: "Zum 70. Jahrestag der Ungarischen Revolution von 1956 gab das vocisXultra Vokalensemble ein Konzert, das den Geist der Freiheit mit ungarischer und europäischer Chor- und Orgelmusik würdigte — darunter die Uraufführung eines neuen Werks von Emanuel Mates.",
+          partner: "In Partnerschaft mit der Botschaft von Ungarn in Prishtina.",
+          performers: [
+            { name: "Emanuel Mates", role: "Dirigent & Organist" },
+            { name: "Arta Jashari", role: "Sopran" },
+            { name: "Martina Lekaj", role: "Sopran" },
+            { name: "Elife Podvorica Jashari", role: "Stimmbildnerin" },
+            { name: "Magdalena Sedaj", role: "Orgelbegleitung des Chores" },
+          ],
+          programme: ["Liszt", "Bárdos", "Bach", "Mendelssohn", "Kodály", "Mates (Uraufführung)"],
+          image: "/images/concerts/hungarian-revolution-1956.webp",
+          imageAlt:
+            "Das vocisXultra Vokalensemble singt in der Kathedrale von Prishtina unter der Leitung von Emanuel Mates, die Bänke voll besetzt",
+          poster: "/images/concerts/hungarian-revolution-1956-poster.webp",
+          posterAlt:
+            "Konzertplakat der Botschaft von Ungarn: eine ungarische Fahne über einer Menschenmenge in Budapest 1956, mit der Ankündigung des Konzerts zum 70. Jahrestag der Ungarischen Revolution von 1956, 3. November 2026 um 20:00 Uhr, Kathedrale der heiligen Mutter Teresa, Prishtina",
+        },
+      ],
     },
     booking: {
       heading: "Buchungen",
