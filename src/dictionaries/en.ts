@@ -13,11 +13,11 @@ export const en = {
     heroImageAlt:
       "A bright modern concert hall in daylight — an empty light-wood stage with music stands and a grand piano beneath tall windows",
     rehearsalImageAlt:
-      "Singers in casual clothes seen from behind at music stands in a bright rehearsal room with floor-to-ceiling windows",
+      "The vocisXultra Vocal Ensemble singing from their black folders in Prishtina Cathedral, the women in front and the men behind",
     scoreImageAlt:
       "An open choral score on a white table in soft daylight, a pencil resting on the page",
     conductorImageAlt:
-      "A conductor's raised hands holding a baton against a bright, softly blurred concert hall",
+      "Emanuel Mates conducting in Prishtina Cathedral, both hands raised towards the choir, the audience seated behind him",
     directorImageAlt:
       "Emanuel Mates at the organ console, an open score on the music desk in front of him",
     welcomeImageAlt:
@@ -72,9 +72,9 @@ export const en = {
         text: "Singers are joining the choir's founding roster. Interested voices are warmly invited to write to us.",
       },
       {
-        date: "Season · in preparation",
-        title: "A first concert season is being prepared",
-        text: "Carefully curated journeys through six centuries of vocal music. Announcements follow here.",
+        date: "Season · 2026",
+        title: "The first season is under way",
+        text: "After a first concert in Prishtina Cathedral in November, the ensemble returns on 5 December with Harmonium 1897 at Prizren Cathedral.",
       },
     ],
   },
@@ -309,11 +309,72 @@ export const en = {
       emptyTitle: "The first season is being written.",
       emptyText: "Dates and programmes appear here as the inaugural season takes shape.",
       follow: "Follow the journey",
+      performersLabel: "Performers",
+      // Soonest first. When a concert has taken place, move it to
+      // `past.concerts` below and rewrite its text in the past tense.
+      concerts: [
+        {
+          date: "2026-12-05T19:00",
+          dateLabel: "5 December 2026 · 19:00",
+          venue: "Prizren Cathedral",
+          admission: "Free admission",
+          title: "Harmonium 1897",
+          subtitle: "A royal gift for Prizren and Kosova",
+          text: [
+            "An evening dedicated to the historic Kotykiewicz harmonium of 1897 — a royal gift to Prizren from His Imperial and Royal Apostolic Majesty, Emperor Franz Joseph I.",
+            "Bringing together European and Albanian choral music, the concert seeks to renew public awareness of this remarkable instrument, its historical significance, and the importance of its restoration and preservation.",
+          ],
+          partner:
+            "In collaboration with the Embassy of Hungary in Prishtina and the Cathedral of Prizren, with the support of the Municipality of Prizren.",
+          performers: [
+            { name: "vocisXultra Vocal Ensemble", role: "" },
+            { name: "Antonio Gashi", role: "Special guest, cello" },
+            { name: "Martina Lekaj", role: "Soprano" },
+            { name: "Auron Deva", role: "Countertenor" },
+            { name: "Zsuzsanna Gyurina Dux", role: "Flute" },
+            { name: "Magdalena Sedaj", role: "Piano" },
+            { name: "Emanuel Mates", role: "Artistic Director & Conductor" },
+          ],
+          tagline: "Preserving the past. Restoring the sound. Giving heritage a future.",
+          poster: "/images/concerts/harmonium-1897-poster.webp",
+          posterAlt:
+            "Concert poster for Harmonium 1897: the 1897 Kotykiewicz harmonium on a warm cream background, beneath the logos of the Hungarian Embassy in Prishtina, vocisXultra and Prizren Cathedral, announcing the concert on 5 December 2026 at 19:00 at Prizren Cathedral, free admission",
+        },
+      ],
     },
     past: {
       heading: "Past concerts",
       emptyTitle: "The archive is taking shape.",
       emptyText: "Concerts and collaborations will be shared here as the archive grows.",
+      performersLabel: "Performers",
+      programmeLabel: "Programme",
+      // Newest first. Each entry renders as one archive item in Events.tsx.
+      concerts: [
+        {
+          date: "2026-11-03",
+          dateLabel: "3 November 2026",
+          venue: "Prishtina Cathedral",
+          title: "70 Years of the Hungarian Revolution of 1956",
+          subtitle: "An evening of music, remembrance and hope.",
+          text: "On the 70th anniversary of the Hungarian Revolution of 1956, the vocisXultra Vocal Ensemble gave a concert honouring the spirit of freedom through Hungarian and European choral and organ music — including the premiere of a new work by Emanuel Mates.",
+          partner: "Presented in partnership with the Embassy of Hungary in Prishtina.",
+          performers: [
+            { name: "Emanuel Mates", role: "Conductor & Organist" },
+            { name: "Arta Jashari", role: "Soprano" },
+            { name: "Martina Lekaj", role: "Soprano" },
+            { name: "Elife Podvorica Jashari", role: "Vocal Coach" },
+            { name: "Magdalena Sedaj", role: "Choir Organ Accompaniment" },
+          ],
+          programme: ["Liszt", "Bárdos", "Bach", "Mendelssohn", "Kodály", "Mates (premiere)"],
+          image: "/images/concerts/hungarian-revolution-1956.webp",
+          imageAlt:
+            "The vocisXultra Vocal Ensemble singing in Prishtina Cathedral under Emanuel Mates, with the audience filling the pews",
+          // Optional: leave as "" for a concert without a poster.
+          poster: "/images/concerts/hungarian-revolution-1956-poster.webp",
+          posterAlt:
+            "Concert poster from the Embassy of Hungary: a Hungarian flag carried above a 1956 crowd in Budapest, announcing the concert commemorating the 70th anniversary of the 1956 Hungarian Revolution, 3 November 2026 at 20:00, Saint Mother Teresa Cathedral, Prishtina",
+        },
+      ],
     },
     booking: {
       heading: "Bookings",

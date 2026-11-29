@@ -25,24 +25,28 @@ export function Ensemble({ dict, locale }: { dict: Dictionary; locale: Locale })
 
   return (
     <section id="ensemble" className="scroll-mt-20">
-      {/* Full-bleed band — the section announces itself edge to edge */}
+      {/* Full-bleed band — the section announces itself edge to edge.
+          The photo's lower half is dark (the singers' black concert dress),
+          so the title is white over a soft dark scrim rather than ink over a
+          white fade. Object position 50% 40% keeps the faces in frame when
+          wide screens crop the photo's height. */}
       <div className="relative flex min-h-[52vh] items-end overflow-hidden sm:min-h-[64vh]">
         <Image
-          src="/images/rehearsal.webp"
+          src="/images/ensemble-concert.webp"
           alt={dict.a11y.rehearsalImageAlt}
           fill
           sizes="100vw"
-          className="object-cover object-center"
+          className="object-cover object-[50%_40%]"
         />
         <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-canvas to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-canvas via-canvas/55 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/70 via-black/35 to-transparent" />
         <div className="relative z-10 w-full pt-40 pb-10">
           <Shell>
             <Reveal variant="line">
-              <SectionTitle className="max-w-[14ch]">{e.heading}</SectionTitle>
+              <SectionTitle className="max-w-[14ch] text-white">{e.heading}</SectionTitle>
             </Reveal>
             <Reveal delay={140}>
-              <p className="mt-4 text-lg text-faint italic sm:text-xl">{e.lede}</p>
+              <p className="mt-4 text-lg text-white/90 italic sm:text-xl">{e.lede}</p>
             </Reveal>
           </Shell>
         </div>
@@ -114,7 +118,7 @@ export function Ensemble({ dict, locale }: { dict: Dictionary; locale: Locale })
           <Reveal variant="fade" className="lg:col-span-5">
             <div className="relative aspect-4/5 w-full overflow-hidden rounded-2xl bg-panel">
               <Image
-                src="/images/conductor.webp"
+                src="/images/conductor-emanuel-mates.webp"
                 alt={dict.a11y.conductorImageAlt}
                 fill
                 sizes="(min-width: 1024px) 30rem, 90vw"

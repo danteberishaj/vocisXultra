@@ -81,7 +81,7 @@ export function SiteNav({ locale, dict, anchorBase = "", localeSuffix = "" }: Si
           className="text-lg text-ink no-underline"
           onClick={() => setOpen(false)}
         >
-          <Wordmark />
+          <Wordmark eager />
         </Link>
 
         {/* Desktop */}

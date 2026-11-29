@@ -21,6 +21,17 @@ export function Events({ dict }: { dict: Dictionary }) {
         <Reveal>
           <Marker>{ev.upcoming.heading}</Marker>
         </Reveal>
+        {ev.upcoming.concerts.length > 0 ? (
+          <div className="mt-7 space-y-[clamp(4rem,10vh,6rem)]">
+            {ev.upcoming.concerts.map((concert) => (
+              <UpcomingConcert
+                key={concert.date}
+                concert={concert}
+                performersLabel={ev.upcoming.performersLabel}
+              />
+            ))}
+          </div>
+        ) : (
         <div className="mt-7 grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <Reveal delay={120}>
@@ -55,6 +66,7 @@ export function Events({ dict }: { dict: Dictionary }) {
             </div>
           </Reveal>
         </div>
+        )}
       </div>
 
       <div id="past" className="mt-[clamp(3.5rem,9vh,6rem)] scroll-mt-24 border-t border-hairline pt-10">
@@ -62,15 +74,195 @@ export function Events({ dict }: { dict: Dictionary }) {
           <Reveal className="lg:col-span-3">
             <Marker>{ev.past.heading}</Marker>
           </Reveal>
-          <Reveal delay={100} className="lg:col-span-9">
-            <p className="max-w-2xl font-display text-[clamp(1.6rem,3vw,2.5rem)] leading-[1.15] tracking-[-0.025em] text-ink text-balance">
-              {ev.past.emptyTitle}
-            </p>
-            <p className="mt-4 max-w-xl text-base leading-[1.75] text-faint">{ev.past.emptyText}</p>
-          </Reveal>
+          {ev.past.concerts.length === 0 ? (
+            <Reveal delay={100} className="lg:col-span-9">
+              <p className="max-w-2xl font-display text-[clamp(1.6rem,3vw,2.5rem)] leading-[1.15] tracking-[-0.025em] text-ink text-balance">
+                {ev.past.emptyTitle}
+              </p>
+              <p className="mt-4 max-w-xl text-base leading-[1.75] text-faint">{ev.past.emptyText}</p>
+            </Reveal>
+          ) : (
+            <div className="space-y-[clamp(4rem,10vh,6rem)] lg:col-span-9">
+              {ev.past.concerts.map((concert) => (
+                <PastConcert
+                  key={concert.date}
+                  concert={concert}
+                  performersLabel={ev.past.performersLabel}
+                  programmeLabel={ev.past.programmeLabel}
+                />
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
     </Section>
+  );
+}
+
+type Upcoming = Dictionary["events"]["upcoming"]["concerts"][number];
+
+/**
+ * One announced concert. Same voice as the past-concert entries — date line,
+ * large title, story, credits — but the title is set at the section's
+ * headline size, because the next concert is the most important thing here.
+ * The poster sits to the right, shown whole: it carries its own lettering.
+ */
+function UpcomingConcert({
+  concert,
+  performersLabel,
+}: {
+  concert: Upcoming;
+  performersLabel: string;
+}) {
+  return (
+    <article className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+      <div className="lg:col-span-7">
+        <Reveal delay={80}>
+          <p className="font-sans text-sm text-faint tabular-nums">
+            <time dateTime={concert.date}>{concert.dateLabel}</time>
+            <span aria-hidden> · </span>
+            {concert.venue}
+          </p>
+          <p className="mt-2 font-sans text-sm text-accent">{concert.admission}</p>
+        </Reveal>
+        <Reveal delay={120}>
+          <h3 className="mt-6 font-display text-[clamp(2rem,5.4vw,4.25rem)] leading-[1.02] tracking-[-0.03em] text-balance text-ink">
+            {concert.title}
+          </h3>
+          <p className="mt-4 font-display text-xl text-faint">{concert.subtitle}</p>
+        </Reveal>
+        <Reveal delay={200}>
+          <div className="mt-8 max-w-xl space-y-4 text-[1.05rem] leading-[1.7] text-faint">
+            {concert.text.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+            <p>{concert.partner}</p>
+          </div>
+        </Reveal>
+
+        <Reveal delay={240}>
+          <h4 className="mt-10 max-w-xl border-t border-hairline pt-4 font-display text-lg text-ink">
+            {performersLabel}
+          </h4>
+          <dl className="mt-3 grid max-w-xl gap-x-8 gap-y-2.5 sm:grid-cols-2">
+            {concert.performers.map((p) => (
+              <div key={p.name}>
+                <dt className="text-base text-ink">{p.name}</dt>
+                {p.role && <dd className="font-sans text-sm text-faint">{p.role}</dd>}
+              </div>
+            ))}
+          </dl>
+          <p className="mt-10 max-w-xl font-display text-lg text-ink text-balance">
+            {concert.tagline}
+          </p>
+        </Reveal>
+      </div>
+
+      <Reveal variant="fade" delay={160} className="lg:col-span-4 lg:col-start-9">
+        <div className="relative aspect-[1024/1535] w-full max-w-sm overflow-hidden rounded-2xl bg-panel lg:max-w-none">
+          <Image
+            src={concert.poster}
+            alt={concert.posterAlt}
+            fill
+            sizes="(min-width: 1344px) 22rem, (min-width: 1024px) 28vw, 90vw"
+            className="object-cover"
+          />
+        </div>
+      </Reveal>
+    </article>
+  );
+}
+
+type Concert = Dictionary["events"]["past"]["concerts"][number];
+
+/**
+ * One concert in the archive: the photograph first, then the story on the
+ * left and the credits (who performed, what was sung) in a narrower column
+ * on the right. On phones the columns simply stack.
+ */
+function PastConcert({
+  concert,
+  performersLabel,
+  programmeLabel,
+}: {
+  concert: Concert;
+  performersLabel: string;
+  programmeLabel: string;
+}) {
+  return (
+    <article>
+      {/* Poster left, photograph right, at one shared height. The column
+          widths are in the same ratio as the two images' shapes
+          (poster 1170×1533, photo 1320×870), so both fill their frame
+          exactly and nothing is cropped. On phones the photo comes first. */}
+      <Reveal
+        variant="fade"
+        delay={100}
+        className={concert.poster ? "grid gap-4 md:grid-cols-[763fr_1517fr] md:gap-5" : ""}
+      >
+        <div className="relative aspect-[1320/870] w-full overflow-hidden rounded-2xl bg-panel">
+          <Image
+            src={concert.image}
+            alt={concert.imageAlt}
+            fill
+            sizes={
+              concert.poster
+                ? "(min-width: 1344px) 35rem, (min-width: 768px) 44vw, 90vw"
+                : "(min-width: 1344px) 52rem, (min-width: 1024px) 66vw, 90vw"
+            }
+            className="object-cover"
+          />
+        </div>
+        {concert.poster && (
+          <div className="relative aspect-[1170/1533] w-full overflow-hidden rounded-2xl bg-panel md:order-first">
+            <Image
+              src={concert.poster}
+              alt={concert.posterAlt}
+              fill
+              sizes="(min-width: 1344px) 17rem, (min-width: 768px) 22vw, 90vw"
+              className="object-cover"
+            />
+          </div>
+        )}
+      </Reveal>
+
+      <div className="mt-8 grid gap-10 md:grid-cols-9 md:gap-12">
+        <Reveal delay={140} className="md:col-span-5">
+          <p className="font-sans text-sm text-faint tabular-nums">
+            <time dateTime={concert.date}>{concert.dateLabel}</time>
+            <span aria-hidden> · </span>
+            {concert.venue}
+          </p>
+          <h3 className="mt-3 font-display text-[clamp(1.6rem,3vw,2.5rem)] leading-[1.15] tracking-[-0.025em] text-balance text-ink">
+            {concert.title}
+          </h3>
+          <p className="mt-3 font-display text-lg text-faint">{concert.subtitle}</p>
+          <p className="mt-6 max-w-[58ch] text-base leading-[1.75] text-faint">{concert.text}</p>
+          <p className="mt-4 max-w-[58ch] text-base leading-[1.75] text-faint">{concert.partner}</p>
+        </Reveal>
+
+        <Reveal delay={200} className="md:col-span-4">
+          <h4 className="border-t border-hairline pt-4 font-display text-lg text-ink">
+            {performersLabel}
+          </h4>
+          <dl className="mt-3 space-y-2.5">
+            {concert.performers.map((p) => (
+              <div key={p.name}>
+                <dt className="text-base text-ink">{p.name}</dt>
+                <dd className="font-sans text-sm text-faint">{p.role}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <h4 className="mt-8 border-t border-hairline pt-4 font-display text-lg text-ink">
+            {programmeLabel}
+          </h4>
+          <p className="mt-3 text-base leading-[1.75] text-faint">
+            {concert.programme.join(" · ")}
+          </p>
+        </Reveal>
+      </div>
+    </article>
   );
 }

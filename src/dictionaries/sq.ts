@@ -15,11 +15,11 @@ export const sq: Dictionary = {
     heroImageAlt:
       "Një sallë koncertale moderne dhe e ndritshme në dritën e ditës — një skenë bosh prej druri të çelët me stenda notash dhe një piano me bisht nën dritare të larta",
     rehearsalImageAlt:
-      "Këngëtarë me veshje të përditshme, të parë nga pas, pranë stendave të notave në një sallë provash të ndritshme me dritare nga dyshemeja në tavan",
+      "Ansambli Vokal vocisXultra duke kënduar nga dosjet e zeza në Katedralen e Prishtinës, gratë përpara dhe burrat prapa",
     scoreImageAlt:
       "Një partiturë korale e hapur mbi një tavolinë të bardhë në dritë të butë dite, me një laps mbi faqe",
     conductorImageAlt:
-      "Duart e ngritura të një dirigjenti me bagetë përballë një salle koncertale të ndritshme, të turbulluar butësisht",
+      "Emanuel Mates duke dirigjuar në Katedralen e Prishtinës, me të dyja duart e ngritura drejt korit dhe publikun ulur pas tij",
     directorImageAlt:
       "Emanuel Mates në konsolën e organos, me një partiturë të hapur para tij",
     welcomeImageAlt:
@@ -74,9 +74,9 @@ export const sq: Dictionary = {
         text: "Këngëtarët po i bashkohen përbërjes themeluese të korit. Zërat e interesuar ftohen përzemërsisht të na shkruajnë.",
       },
       {
-        date: "Sezoni · në përgatitje",
-        title: "Po përgatitet sezoni i parë koncertal",
-        text: "Udhëtime të përzgjedhura me kujdes nëpër gjashtë shekuj muzike vokale. Njoftimet vijojnë këtu.",
+        date: "Sezoni · 2026",
+        title: "Sezoni i parë ka nisur",
+        text: "Pas koncertit të parë në Katedralen e Prishtinës në nëntor, ansambli rikthehet më 5 dhjetor me Harmonium 1897 në Katedralen e Prizrenit.",
       },
     ],
   },
@@ -305,11 +305,68 @@ export const sq: Dictionary = {
       emptyTitle: "Sezoni i parë është duke u shkruar.",
       emptyText: "Datat dhe programet shfaqen këtu ndërsa sezoni inaugurues merr formë.",
       follow: "Ndiqeni rrugëtimin",
+      performersLabel: "Interpretuesit",
+      concerts: [
+        {
+          date: "2026-12-05T19:00",
+          dateLabel: "5 dhjetor 2026 · 19:00",
+          venue: "Katedralja e Prizrenit",
+          admission: "Hyrja e lirë",
+          title: "Harmonium 1897",
+          subtitle: "Një dhuratë mbretërore për Prizrenin dhe Kosovën",
+          text: [
+            "Një mbrëmje kushtuar harmoniumit historik Kotykiewicz të vitit 1897 — një dhuratë mbretërore për Prizrenin nga Madhëria e Tij Perandorake dhe Mbretërore Apostolike, Perandori Franc Jozefi I.",
+            "Duke bashkuar muzikën korale evropiane dhe shqiptare, koncerti synon të rizgjojë vëmendjen e publikut për këtë instrument të jashtëzakonshëm, rëndësinë e tij historike dhe nevojën për restaurimin dhe ruajtjen e tij.",
+          ],
+          partner:
+            "Në bashkëpunim me Ambasadën e Hungarisë në Prishtinë dhe Katedralen e Prizrenit, me mbështetjen e Komunës së Prizrenit.",
+          performers: [
+            { name: "Ansambli Vokal vocisXultra", role: "" },
+            { name: "Antonio Gashi", role: "Mysafir i veçantë, violonçel" },
+            { name: "Martina Lekaj", role: "Soprano" },
+            { name: "Auron Deva", role: "Kundërtenor" },
+            { name: "Zsuzsanna Gyurina Dux", role: "Flaut" },
+            { name: "Magdalena Sedaj", role: "Piano" },
+            { name: "Emanuel Mates", role: "Drejtor artistik dhe dirigjent" },
+          ],
+          tagline: "Të ruajmë të shkuarën. Të rikthejmë tingullin. T'i japim trashëgimisë një të ardhme.",
+          poster: "/images/concerts/harmonium-1897-poster.webp",
+          posterAlt:
+            "Posteri i koncertit Harmonium 1897: harmoniumi Kotykiewicz i vitit 1897 në një sfond krem të ngrohtë, nën logot e Ambasadës Hungareze në Prishtinë, vocisXultra dhe Katedrales së Prizrenit, që njofton koncertin më 5 dhjetor 2026 në orën 19:00 në Katedralen e Prizrenit, hyrja e lirë",
+        },
+      ],
     },
     past: {
       heading: "Koncertet e kaluara",
       emptyTitle: "Arkivi po merr formë.",
       emptyText: "Koncertet dhe bashkëpunimet do të publikohen këtu ndërsa arkivi rritet.",
+      performersLabel: "Interpretuesit",
+      programmeLabel: "Programi",
+      concerts: [
+        {
+          date: "2026-11-03",
+          dateLabel: "3 nëntor 2026",
+          venue: "Katedralja e Prishtinës",
+          title: "70 vjet nga Revolucioni Hungarez i vitit 1956",
+          subtitle: "Një mbrëmje me muzikë, kujtesë dhe shpresë.",
+          text: "Me rastin e 70-vjetorit të Revolucionit Hungarez të vitit 1956, Ansambli Vokal vocisXultra dha një koncert në nder të shpirtit të lirisë, me muzikë korale dhe për organo hungareze dhe evropiane — përfshirë premierën e një vepre të re të Emanuel Mates.",
+          partner: "Në partneritet me Ambasadën e Hungarisë në Prishtinë.",
+          performers: [
+            { name: "Emanuel Mates", role: "Dirigjent dhe organist" },
+            { name: "Arta Jashari", role: "Soprano" },
+            { name: "Martina Lekaj", role: "Soprano" },
+            { name: "Elife Podvorica Jashari", role: "Trajnere vokale" },
+            { name: "Magdalena Sedaj", role: "Shoqërimi i korit në organo" },
+          ],
+          programme: ["Liszt", "Bárdos", "Bach", "Mendelssohn", "Kodály", "Mates (premierë)"],
+          image: "/images/concerts/hungarian-revolution-1956.webp",
+          imageAlt:
+            "Ansambli Vokal vocisXultra duke kënduar në Katedralen e Prishtinës nën drejtimin e Emanuel Mates, me publikun që mbush bankat",
+          poster: "/images/concerts/hungarian-revolution-1956-poster.webp",
+          posterAlt:
+            "Posteri i koncertit nga Ambasada e Hungarisë: një flamur hungarez mbi një turmë të vitit 1956 në Budapest, që njofton koncertin në 70-vjetorin e Revolucionit Hungarez të vitit 1956, 3 nëntor 2026 në orën 20:00, Katedralja Shën Nëna Tereze, Prishtinë",
+        },
+      ],
     },
     booking: {
       heading: "Rezervime",
