@@ -41,3 +41,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Original concert photos (~6 MB each) stay on the local machine only.
+# The site uses the web copies in public/images/concerts/harmonium-1897/,
+# made with `node scripts/prepare-gallery.mjs`.
+/public/images/concerts/upcoming concert/

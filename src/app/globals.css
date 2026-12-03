@@ -21,6 +21,9 @@
   /* Validation errors. The theme defines its own palette, so Tailwind's
      default reds are not generated — error styling must come from here. */
   --danger: oklch(0.52 0.19 25);
+  /* The logo's gold, lifted a step so it reads on dark photographs. Used only
+     as a thin accent on gallery captions — never for text on white. */
+  --gold: oklch(0.78 0.085 82);
 }
 
 @theme inline {
@@ -34,6 +37,7 @@
   --color-hairline: var(--hairline);
   --color-harbor: var(--harbor);
   --color-danger: var(--danger);
+  --color-gold: var(--gold);
 
   --font-display: var(--font-inter), system-ui, sans-serif;
   --font-serif: var(--font-inter), system-ui, sans-serif;
@@ -240,5 +244,28 @@ h1, h2, h3, h4 {
     transform: none;
     clip-path: none;
     transition: none;
+  }
+}
+
+/* ——— Concert gallery crossfade ———
+   Every slide that is not on screen sits at opacity 0 and fades out on its
+   own transition; the slide on screen always fades *in* with this animation,
+   which also covers jumps (dots) to a slide that was not mounted yet.
+   Duration comes from --slide-fade, so the gallery and the projector view
+   can breathe at different speeds. */
+.slide {
+  opacity: 0;
+  transition: opacity var(--slide-fade, 0.7s) ease-in-out;
+}
+.slide[data-active="true"] {
+  opacity: 1;
+  animation: slow-fade var(--slide-fade, 0.7s) ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .slide[data-active="true"] {
+    transition: none;
+    animation: none;
   }
 }

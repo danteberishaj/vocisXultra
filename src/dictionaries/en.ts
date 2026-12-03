@@ -244,6 +244,57 @@ export const en = {
         "Organist, conductor and composer. Principal Organist of the Cathedral of Saint Mother Teresa in Prishtina and founder of the vocal ensemble vocisXultra.",
     },
   },
+  concertPage: {
+    back: "Back to events",
+    marker: "Concert",
+    dateLabel: "Date",
+    venueLabel: "Venue",
+    admissionLabel: "Admission",
+    galleryMarker: "Photographs",
+    galleryTitle: "The harmonium, up close",
+    galleryText: "{count} photographs of the 1897 harmonium — its keys, its stops and the workings inside.",
+    galleryCta: "View the photo gallery",
+  },
+  gallery: {
+    meta: {
+      title: "Photographs — Harmonium 1897 | vocisXultra",
+      description:
+        "Photographs of the Kotykiewicz harmonium of 1897, the instrument at the heart of the concert Harmonium 1897 at Prizren Cathedral.",
+    },
+    back: "Back to the concert",
+    heading: "The harmonium in photographs",
+    intro:
+      "The Kotykiewicz harmonium of 1897 in {count} photographs: the whole instrument, its keys and stops, and the workings inside. During the concert, the same photographs are shown one after another while the music is performed.",
+    carousel: "Photographs of the 1897 harmonium",
+    position: "Photograph {n} of {total}",
+    previous: "Previous photograph",
+    next: "Next photograph",
+    pause: "Pause the slideshow",
+    play: "Play the slideshow",
+    dots: "Choose a photograph",
+    goTo: "Show photograph {n}",
+    enlarge: "Enlarge the photograph",
+    close: "Close",
+    presentationHeading: "Presentation mode",
+    presentationHint:
+      "For projection during the concert: the photographs in full screen, one after another — {count} photographs, about {minutes} minutes in all.",
+    start: "Start presentation",
+    resume: "Continue from photograph {n}",
+  },
+  presentation: {
+    dialog: "Presentation: Harmonium 1897",
+    previous: "Previous photograph",
+    next: "Next photograph",
+    pause: "Pause",
+    resume: "Resume",
+    exit: "Exit presentation",
+    position: "Photograph {n} of {total}",
+    paused: "Paused",
+    keys: "← → to move · Space to pause · Esc to exit",
+    endTitle: "End of the presentation",
+    endText: "All photographs have been shown.",
+    restart: "Start again",
+  },
   repertoire: {
     heading: "Repertoire",
     lede: "Six centuries of vocal music — from renaissance polyphony to works written this year.",
@@ -310,11 +361,13 @@ export const en = {
       emptyText: "Dates and programmes appear here as the inaugural season takes shape.",
       follow: "Follow the journey",
       performersLabel: "Performers",
+      discoverMore: "Discover more about this concert",
       // Soonest first. When a concert has taken place, move it to
       // `past.concerts` below and rewrite its text in the past tense.
       concerts: [
         {
           date: "2026-12-05T19:00",
+          page: "/harmonium-1897",
           dateLabel: "5 December 2026 · 19:00",
           venue: "Prizren Cathedral",
           admission: "Free admission",

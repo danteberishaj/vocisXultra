@@ -1,10 +1,12 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
 import { Marker, Section, SectionTitle } from "@/components/Layout";
 import { IconArrowUpRight } from "@/components/icons";
 import type { Dictionary } from "@/dictionaries/en";
+import type { Locale } from "@/lib/locales";
 
-export function Events({ dict }: { dict: Dictionary }) {
+export function Events({ dict, locale }: { dict: Dictionary; locale: Locale }) {
   const ev = dict.events;
 
   return (
@@ -28,6 +30,12 @@ export function Events({ dict }: { dict: Dictionary }) {
                 key={concert.date}
                 concert={concert}
                 performersLabel={ev.upcoming.performersLabel}
+                // A concert with its own page links to it, in the visitor's language.
+                more={
+                  concert.page
+                    ? { href: `/${locale}${concert.page}`, label: ev.upcoming.discoverMore }
+                    : undefined
+                }
               />
             ))}
           </div>
@@ -111,9 +119,11 @@ type Upcoming = Dictionary["events"]["upcoming"]["concerts"][number];
 function UpcomingConcert({
   concert,
   performersLabel,
+  more,
 }: {
   concert: Upcoming;
   performersLabel: string;
+  more?: { href: string; label: string };
 }) {
   return (
     <article className="grid gap-10 lg:grid-cols-12 lg:gap-16">
@@ -156,6 +166,20 @@ function UpcomingConcert({
           <p className="mt-10 max-w-xl font-display text-lg text-ink text-balance">
             {concert.tagline}
           </p>
+          {/* Same quiet underlined link as "Read the full biography" in the
+              Ensemble section: a way through to a detail page. */}
+          {more && (
+            <Link
+              href={more.href}
+              className="group mt-8 inline-flex min-h-11 items-center gap-2.5 font-sans text-[0.82rem] font-medium tracking-[0.14em] uppercase text-ink underline decoration-accent-deep decoration-1 underline-offset-[7px] transition-colors duration-300 hover:text-accent hover:decoration-accent"
+            >
+              {more.label}
+              <IconArrowUpRight
+                aria-hidden
+                className="size-3.5 transition-transform duration-300 ease-out-quart group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </Link>
+          )}
         </Reveal>
       </div>
 
