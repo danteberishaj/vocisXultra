@@ -43,6 +43,41 @@ export function IconArrowLeft(props: IconProps) {
   );
 }
 
+export function IconArrowRight(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" width={16} height={16} {...base} {...props}>
+      <path d="M4 12h16m0 0l-6-6m6 6l-6 6" />
+    </svg>
+  );
+}
+
+/* ——— Slideshow controls ——— same grid and stroke as the arrows. */
+
+export function IconPlay(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" width={16} height={16} {...base} {...props}>
+      <path d="M8 5.5v13l10.5-6.5z" />
+    </svg>
+  );
+}
+
+export function IconPause(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" width={16} height={16} {...base} {...props}>
+      <path d="M9 5.5v13M15 5.5v13" />
+    </svg>
+  );
+}
+
+/** Full screen — four corners opening outward. */
+export function IconExpand(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" width={16} height={16} {...base} {...props}>
+      <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" />
+    </svg>
+  );
+}
+
 export function IconArrowUpRight(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" width={16} height={16} {...base} {...props}>

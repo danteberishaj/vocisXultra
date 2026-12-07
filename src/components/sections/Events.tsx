@@ -1,10 +1,13 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
 import { Marker, Section, SectionTitle } from "@/components/Layout";
 import { IconArrowUpRight } from "@/components/icons";
 import type { Dictionary } from "@/dictionaries/en";
+import type { Locale } from "@/lib/locales";
 
-export function Events({ dict }: { dict: Dictionary }) {
+export function Events({ dict, locale }: { dict: Dictionary; locale: Locale }) {
   const ev = dict.events;
 
   return (
@@ -28,6 +31,12 @@ export function Events({ dict }: { dict: Dictionary }) {
                 key={concert.date}
                 concert={concert}
                 performersLabel={ev.upcoming.performersLabel}
+                // A concert with its own page links to it, in the visitor's language.
+                more={
+                  concert.page
+                    ? { href: `/${locale}${concert.page}`, label: ev.upcoming.discoverMore }
+                    : undefined
+                }
               />
             ))}
           </div>
@@ -39,15 +48,10 @@ export function Events({ dict }: { dict: Dictionary }) {
                 {ev.upcoming.emptyTitle}
               </p>
             </Reveal>
-            <Reveal delay={200}>
-              <p className="mt-8 max-w-xl text-[1.05rem] leading-[1.7] text-faint">
-                {ev.upcoming.emptyText}
-              </p>
-            </Reveal>
-            <Reveal delay={260}>
+            <Reveal delay={220}>
               <a
                 href="#contact"
-                className="mt-7 inline-flex min-h-11 items-center gap-2 font-sans text-[0.82rem] font-medium tracking-[0.16em] uppercase text-accent transition-colors hover:text-ink"
+                className="mt-10 inline-flex min-h-11 items-center gap-2 font-sans text-[0.82rem] font-medium tracking-[0.16em] uppercase text-accent transition-colors hover:text-ink"
               >
                 {ev.upcoming.follow}
                 <IconArrowUpRight />
@@ -82,13 +86,20 @@ export function Events({ dict }: { dict: Dictionary }) {
               <p className="mt-4 max-w-xl text-base leading-[1.75] text-faint">{ev.past.emptyText}</p>
             </Reveal>
           ) : (
-            <div className="space-y-[clamp(4rem,10vh,6rem)] lg:col-span-9">
+            <div className="space-y-[clamp(3rem,7vh,4.5rem)] lg:col-span-9 [&>*+*]:border-t [&>*+*]:border-hairline [&>*+*]:pt-[clamp(3rem,7vh,4.5rem)]">
+              {/* A hairline between concerts, centred in the gap. */}
               {ev.past.concerts.map((concert) => (
                 <PastConcert
                   key={concert.date}
                   concert={concert}
                   performersLabel={ev.past.performersLabel}
                   programmeLabel={ev.past.programmeLabel}
+                  // A concert with its own page (and gallery) links to it.
+                  more={
+                    concert.page
+                      ? { href: `/${locale}${concert.page}`, label: ev.past.discoverMore }
+                      : undefined
+                  }
                 />
               ))}
             </div>
@@ -111,9 +122,11 @@ type Upcoming = Dictionary["events"]["upcoming"]["concerts"][number];
 function UpcomingConcert({
   concert,
   performersLabel,
+  more,
 }: {
   concert: Upcoming;
   performersLabel: string;
+  more?: { href: string; label: string };
 }) {
   return (
     <article className="grid gap-10 lg:grid-cols-12 lg:gap-16">
@@ -156,6 +169,20 @@ function UpcomingConcert({
           <p className="mt-10 max-w-xl font-display text-lg text-ink text-balance">
             {concert.tagline}
           </p>
+          {/* Same quiet underlined link as "Read the full biography" in the
+              Ensemble section: a way through to a detail page. */}
+          {more && (
+            <Link
+              href={more.href}
+              className="group mt-8 inline-flex min-h-11 items-center gap-2.5 font-sans text-[0.82rem] font-medium tracking-[0.14em] uppercase text-ink underline decoration-accent-deep decoration-1 underline-offset-[7px] transition-colors duration-300 hover:text-accent hover:decoration-accent"
+            >
+              {more.label}
+              <IconArrowUpRight
+                aria-hidden
+                className="size-3.5 transition-transform duration-300 ease-out-quart group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </Link>
+          )}
         </Reveal>
       </div>
 
@@ -185,46 +212,59 @@ function PastConcert({
   concert,
   performersLabel,
   programmeLabel,
+  more,
 }: {
   concert: Concert;
   performersLabel: string;
   programmeLabel: string;
+  more?: { href: string; label: string };
 }) {
+  const [imageW, imageH] = concert.imageSize;
+  const [posterW, posterH] = concert.posterSize;
+  const paragraphs = typeof concert.text === "string" ? [concert.text] : concert.text;
+
   return (
     <article>
       {/* Poster left, photograph right, at one shared height. The column
-          widths are in the same ratio as the two images' shapes
-          (poster 1170×1533, photo 1320×870), so both fill their frame
+          widths are in the same ratio as the two images' shapes (each
+          entry's imageSize and posterSize), so both fill their frame
           exactly and nothing is cropped. On phones the photo comes first. */}
-      <Reveal
-        variant="fade"
-        delay={100}
-        className={concert.poster ? "grid gap-4 md:grid-cols-[763fr_1517fr] md:gap-5" : ""}
-      >
-        <div className="relative aspect-[1320/870] w-full overflow-hidden rounded-2xl bg-panel">
-          <Image
-            src={concert.image}
-            alt={concert.imageAlt}
-            fill
-            sizes={
-              concert.poster
-                ? "(min-width: 1344px) 35rem, (min-width: 768px) 44vw, 90vw"
-                : "(min-width: 1344px) 52rem, (min-width: 1024px) 66vw, 90vw"
-            }
-            className="object-cover"
-          />
-        </div>
-        {concert.poster && (
-          <div className="relative aspect-[1170/1533] w-full overflow-hidden rounded-2xl bg-panel md:order-first">
+      <Reveal variant="fade" delay={100}>
+        <div
+          className={concert.poster ? "grid gap-4 md:grid-cols-[var(--cols)] md:gap-5" : ""}
+          style={{ "--cols": `${posterW / posterH}fr ${imageW / imageH}fr` } as CSSProperties}
+        >
+          <div
+            className="relative w-full overflow-hidden rounded-2xl bg-panel"
+            style={{ aspectRatio: `${imageW} / ${imageH}` }}
+          >
             <Image
-              src={concert.poster}
-              alt={concert.posterAlt}
+              src={concert.image}
+              alt={concert.imageAlt}
               fill
-              sizes="(min-width: 1344px) 17rem, (min-width: 768px) 22vw, 90vw"
+              sizes={
+                concert.poster
+                  ? "(min-width: 1344px) 35rem, (min-width: 768px) 44vw, 90vw"
+                  : "(min-width: 1344px) 52rem, (min-width: 1024px) 66vw, 90vw"
+              }
               className="object-cover"
             />
           </div>
-        )}
+          {concert.poster && (
+            <div
+              className="relative w-full overflow-hidden rounded-2xl bg-panel md:order-first"
+              style={{ aspectRatio: `${posterW} / ${posterH}` }}
+            >
+              <Image
+                src={concert.poster}
+                alt={concert.posterAlt}
+                fill
+                sizes="(min-width: 1344px) 17rem, (min-width: 768px) 22vw, 90vw"
+                className="object-cover"
+              />
+            </div>
+          )}
+        </div>
       </Reveal>
 
       <div className="mt-8 grid gap-10 md:grid-cols-9 md:gap-12">
@@ -238,8 +278,25 @@ function PastConcert({
             {concert.title}
           </h3>
           <p className="mt-3 font-display text-lg text-faint">{concert.subtitle}</p>
-          <p className="mt-6 max-w-[58ch] text-base leading-[1.75] text-faint">{concert.text}</p>
+          <div className="mt-6 max-w-[58ch] space-y-4 text-base leading-[1.75] text-faint">
+            {paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
           <p className="mt-4 max-w-[58ch] text-base leading-[1.75] text-faint">{concert.partner}</p>
+          {/* Same quiet underlined link the Upcoming entries use. */}
+          {more && (
+            <Link
+              href={more.href}
+              className="group mt-8 inline-flex min-h-11 items-center gap-2.5 font-sans text-[0.82rem] font-medium tracking-[0.14em] uppercase text-ink underline decoration-accent-deep decoration-1 underline-offset-[7px] transition-colors duration-300 hover:text-accent hover:decoration-accent"
+            >
+              {more.label}
+              <IconArrowUpRight
+                aria-hidden
+                className="size-3.5 transition-transform duration-300 ease-out-quart group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </Link>
+          )}
         </Reveal>
 
         <Reveal delay={200} className="md:col-span-4">
@@ -250,17 +307,21 @@ function PastConcert({
             {concert.performers.map((p) => (
               <div key={p.name}>
                 <dt className="text-base text-ink">{p.name}</dt>
-                <dd className="font-sans text-sm text-faint">{p.role}</dd>
+                {p.role && <dd className="font-sans text-sm text-faint">{p.role}</dd>}
               </div>
             ))}
           </dl>
 
-          <h4 className="mt-8 border-t border-hairline pt-4 font-display text-lg text-ink">
-            {programmeLabel}
-          </h4>
-          <p className="mt-3 text-base leading-[1.75] text-faint">
-            {concert.programme.join(" · ")}
-          </p>
+          {concert.programme.length > 0 && (
+            <>
+              <h4 className="mt-8 border-t border-hairline pt-4 font-display text-lg text-ink">
+                {programmeLabel}
+              </h4>
+              <p className="mt-3 text-base leading-[1.75] text-faint">
+                {concert.programme.join(" · ")}
+              </p>
+            </>
+          )}
         </Reveal>
       </div>
     </article>

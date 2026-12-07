@@ -4,7 +4,7 @@ import { locales } from "@/lib/locales";
 const base = "https://vocisxultra.org";
 
 /** Every localised page, as a path appended to `/{locale}`. */
-const paths = ["", "/emanuel-mates"] as const;
+const paths = ["", "/emanuel-mates", "/harmonium-1897", "/harmonium-1897/gallery"] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
