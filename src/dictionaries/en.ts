@@ -1,3 +1,54 @@
+type Performer = { name: string; role: string };
+
+/** A concert announced in Events → Upcoming. */
+type UpcomingConcertEntry = {
+  date: string;
+  /** The concert's own page, e.g. "/harmonium-1897". */
+  page?: string;
+  dateLabel: string;
+  venue: string;
+  admission: string;
+  title: string;
+  subtitle: string;
+  text: readonly string[];
+  partner: string;
+  performers: readonly Performer[];
+  tagline: string;
+  poster: string;
+  posterAlt: string;
+};
+
+/** A concert in the Events → Past archive. */
+type PastConcertEntry = {
+  date: string;
+  dateLabel: string;
+  venue: string;
+  title: string;
+  subtitle: string;
+  /** One paragraph, or several. */
+  text: string | readonly string[];
+  partner: string;
+  performers: readonly Performer[];
+  /** Composers sung; leave [] to omit the Programme credit. */
+  programme: readonly string[];
+  image: string;
+  imageAlt: string;
+  /** [width, height] of the image and the poster, so both are shown at one
+      shared height without cropping. */
+  imageSize: readonly [number, number];
+  poster: string;
+  posterAlt: string;
+  posterSize: readonly [number, number];
+  /** A concert with its own page (it keeps its gallery there). */
+  page?: string;
+  admission?: string;
+  tagline?: string;
+};
+
+/** Gives a list inside the `as const` dictionary one element type, so it may
+    be empty or hold entries of slightly different shapes. */
+const list = <T>(items: readonly T[]): readonly T[] => items;
+
 export const en = {
   meta: {
     title: "vocisXultra — Voices from Beyond",
@@ -264,7 +315,7 @@ export const en = {
     back: "Back to the concert",
     heading: "The harmonium in photographs",
     intro:
-      "The Kotykiewicz harmonium of 1897 in {count} photographs: the whole instrument, its keys and stops, and the workings inside. During the concert, the same photographs are shown one after another while the music is performed.",
+      "The Kotykiewicz harmonium of 1897 in {count} photographs: the whole instrument, its keys and stops, and the workings inside. During the concert, the same photographs were shown one after another while the music was performed.",
     carousel: "Photographs of the 1897 harmonium",
     position: "Photograph {n} of {total}",
     previous: "Previous photograph",
@@ -275,9 +326,6 @@ export const en = {
     goTo: "Show photograph {n}",
     enlarge: "Enlarge the photograph",
     close: "Close",
-    presentationHeading: "Presentation mode",
-    presentationHint:
-      "For projection during the concert: the photographs in full screen, one after another — {count} photographs, about {minutes} minutes in all.",
     start: "Start presentation",
     resume: "Continue from photograph {n}",
   },
@@ -357,14 +405,24 @@ export const en = {
     lede: "Each programme is conceived as a curated artistic experience — a shared musical narrative that respects the context of every work performed.",
     upcoming: {
       heading: "Upcoming",
-      emptyTitle: "The first season is being written.",
-      emptyText: "Dates and programmes appear here as the inaugural season takes shape.",
+      // Shown while no concert is announced.
+      emptyTitle: "New performances will be announced soon.",
       follow: "Follow the journey",
       performersLabel: "Performers",
       discoverMore: "Discover more about this concert",
       // Soonest first. When a concert has taken place, move it to
       // `past.concerts` below and rewrite its text in the past tense.
-      concerts: [
+      concerts: list<UpcomingConcertEntry>([]),
+    },
+    past: {
+      heading: "Past concerts",
+      emptyTitle: "The archive is taking shape.",
+      emptyText: "Concerts and collaborations will be shared here as the archive grows.",
+      performersLabel: "Performers",
+      programmeLabel: "Programme",
+      discoverMore: "Discover more about this concert",
+      // Newest first. Each entry renders as one archive item in Events.tsx.
+      concerts: list<PastConcertEntry>([
         {
           date: "2026-12-05T19:00",
           page: "/harmonium-1897",
@@ -375,7 +433,7 @@ export const en = {
           subtitle: "A royal gift for Prizren and Kosova",
           text: [
             "An evening dedicated to the historic Kotykiewicz harmonium of 1897 — a royal gift to Prizren from His Imperial and Royal Apostolic Majesty, Emperor Franz Joseph I.",
-            "Bringing together European and Albanian choral music, the concert seeks to renew public awareness of this remarkable instrument, its historical significance, and the importance of its restoration and preservation.",
+            "Bringing together European and Albanian choral music, the concert sought to renew public awareness of this remarkable instrument, its historical significance, and the importance of its restoration and preservation.",
           ],
           partner:
             "In collaboration with the Embassy of Hungary in Prishtina and the Cathedral of Prizren, with the support of the Municipality of Prizren.",
@@ -388,21 +446,18 @@ export const en = {
             { name: "Magdalena Sedaj", role: "Piano" },
             { name: "Emanuel Mates", role: "Artistic Director & Conductor" },
           ],
+          programme: [],
           tagline: "Preserving the past. Restoring the sound. Giving heritage a future.",
+          // The gallery's opening photograph.
+          image: "/images/concerts/harmonium-1897/photo-04.webp",
+          imageAlt:
+            "The 1897 harmonium in a bare room, its lid raised beneath the brass dedication plate",
+          imageSize: [2560, 1707],
           poster: "/images/concerts/harmonium-1897-poster.webp",
           posterAlt:
             "Concert poster for Harmonium 1897: the 1897 Kotykiewicz harmonium on a warm cream background, beneath the logos of the Hungarian Embassy in Prishtina, vocisXultra and Prizren Cathedral, announcing the concert on 5 December 2026 at 19:00 at Prizren Cathedral, free admission",
+          posterSize: [1024, 1535],
         },
-      ],
-    },
-    past: {
-      heading: "Past concerts",
-      emptyTitle: "The archive is taking shape.",
-      emptyText: "Concerts and collaborations will be shared here as the archive grows.",
-      performersLabel: "Performers",
-      programmeLabel: "Programme",
-      // Newest first. Each entry renders as one archive item in Events.tsx.
-      concerts: [
         {
           date: "2026-11-03",
           dateLabel: "3 November 2026",
@@ -422,12 +477,14 @@ export const en = {
           image: "/images/concerts/hungarian-revolution-1956.webp",
           imageAlt:
             "The vocisXultra Vocal Ensemble singing in Prishtina Cathedral under Emanuel Mates, with the audience filling the pews",
+          imageSize: [1320, 870],
           // Optional: leave as "" for a concert without a poster.
           poster: "/images/concerts/hungarian-revolution-1956-poster.webp",
           posterAlt:
             "Concert poster from the Embassy of Hungary: a Hungarian flag carried above a 1956 crowd in Budapest, announcing the concert commemorating the 70th anniversary of the 1956 Hungarian Revolution, 3 November 2026 at 20:00, Saint Mother Teresa Cathedral, Prishtina",
+          posterSize: [1170, 1533],
         },
-      ],
+      ]),
     },
     booking: {
       heading: "Bookings",

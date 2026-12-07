@@ -27,6 +27,8 @@ import type { Locale } from "@/lib/locales";
  *
  * Captions are optional: `title` alone, `title` + `text`, or neither. Keep
  * them short — during the concert they sit quietly under the music.
+ * They match the captions of the projection video (slideshow-output/
+ * make-slideshow.mjs, which reads its Albanian captions from this file).
  * The alt text describes each photograph for people who cannot see it.
  */
 
@@ -126,7 +128,6 @@ export const galleryPhotos: GalleryPhoto[] = [
       sq: "Dru i konsumuar, shajak i kaltër dhe dy hapje të rrumbullakëta brenda instrumentit",
       de: "Abgenutztes Holz, blauer Filz und zwei runde Öffnungen im Inneren des Instruments",
     },
-    title: { en: "Wood, felt and time", sq: "Dru, shajak dhe kohë", de: "Holz, Filz und Zeit" },
   },
   {
     src: photo(31),
@@ -162,9 +163,9 @@ export const galleryPhotos: GalleryPhoto[] = [
     },
     title: { en: "Kotykiewicz, Wien", sq: "Kotykiewicz, Wien", de: "Kotykiewicz, Wien" },
     text: {
-      en: "From the imperial and royal court harmonium factory in Vienna.",
-      sq: "Nga fabrika perandorake dhe mbretërore e harmoniumeve e oborrit në Vjenë.",
-      de: "Aus der k.u.k. Hof-Harmoniumfabrik in Wien.",
+      en: "From the Kotykiewicz harmonium workshop in Vienna.",
+      sq: "Nga punëtoria e harmoniumeve Kotykiewicz në Vjenë.",
+      de: "Aus der Harmoniumwerkstatt Kotykiewicz in Wien.",
     },
   },
   {
@@ -228,12 +229,6 @@ export const galleryPhotos: GalleryPhoto[] = [
       en: "The dusty bellows inside the lower part of the case",
       sq: "Kaceku i pluhurosur brenda pjesës së poshtme të kutisë",
       de: "Der verstaubte Blasebalg im unteren Teil des Gehäuses",
-    },
-    title: { en: "The bellows", sq: "Kaceku", de: "Der Blasebalg" },
-    text: {
-      en: "Where the instrument draws its breath.",
-      sq: "Aty ku instrumenti merr frymë.",
-      de: "Hier holt das Instrument Atem.",
     },
   },
   {

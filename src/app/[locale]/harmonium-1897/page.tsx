@@ -16,9 +16,13 @@ export const dynamicParams = false;
 /** Shared by the nav's locale switcher, the alternates and the concert lookup. */
 const SLUG = "/harmonium-1897";
 
-/** The concert this page presents, from the same entry the homepage shows. */
+/** The concert this page presents, from the same entry the homepage shows
+    (now in the Past archive, since the concert has taken place). */
 function findConcert(dict: Dictionary) {
-  return dict.events.upcoming.concerts.find((c) => c.page === SLUG);
+  const concert = dict.events.past.concerts.find((c) => c.page === SLUG);
+  if (!concert) return undefined;
+  const text = typeof concert.text === "string" ? [concert.text] : concert.text;
+  return { ...concert, text };
 }
 
 export async function generateMetadata({
@@ -68,7 +72,7 @@ export default async function ConcertPage({ params }: PageProps<"/[locale]/harmo
 
   const backLink = (
     <Link
-      href={`/${locale}#upcoming`}
+      href={`/${locale}#past`}
       className="group inline-flex min-h-11 items-center gap-2.5 font-sans text-[0.78rem] font-medium tracking-[0.16em] uppercase text-faint transition-colors duration-300 hover:text-accent"
     >
       <IconArrowLeft
@@ -195,7 +199,7 @@ export default async function ConcertPage({ params }: PageProps<"/[locale]/harmo
 
               <Reveal delay={120} className="lg:col-span-4 lg:col-start-9">
                 <h2 className="border-t border-hairline pt-4 font-display text-lg text-ink">
-                  {dict.events.upcoming.performersLabel}
+                  {dict.events.past.performersLabel}
                 </h2>
                 <dl className="mt-4 space-y-3">
                   {concert.performers.map((p) => (

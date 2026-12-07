@@ -35,9 +35,6 @@ export type GalleryLabels = {
   goTo: string;
   enlarge: string;
   close: string;
-  presentationHeading: string;
-  /** "{count} photographs, about {minutes} minutes…" */
-  presentationHint: string;
   start: string;
   /** "Continue from photograph {n}" */
   resume: string;
@@ -137,7 +134,6 @@ export function ConcertGallery({
     startRef.current?.focus();
   };
 
-  const totalMinutes = Math.round((count * secondsPerPhoto) / 60);
   const current = photos[index];
 
   return (
@@ -234,15 +230,7 @@ export function ConcertGallery({
 
       {/* Presentation — the concert use of the same photographs. */}
       <div className="mt-[clamp(3.5rem,8vh,5rem)] grid gap-6 border-t border-hairline pt-10 lg:grid-cols-12 lg:items-end lg:gap-16">
-        <div className="lg:col-span-7">
-          <p className="font-sans text-xs tracking-[0.2em] uppercase text-accent">
-            {labels.presentationHeading}
-          </p>
-          <p className="mt-4 max-w-xl text-[1.05rem] leading-[1.7] text-faint">
-            {fill(labels.presentationHint, { count, minutes: totalMinutes })}
-          </p>
-        </div>
-        <div className="flex flex-col items-start gap-3 lg:col-span-5 lg:items-end">
+        <div className="flex flex-col items-start gap-3 lg:col-span-5 lg:col-start-8 lg:items-end">
           <button
             ref={startRef}
             type="button"

@@ -260,7 +260,7 @@ export const de: Dictionary = {
     back: "Zurück zum Konzert",
     heading: "Das Harmonium in Fotografien",
     intro:
-      "Das Kotykiewicz-Harmonium von 1897 in {count} Fotografien: das ganze Instrument, seine Tasten und Register und sein Innenleben. Während des Konzerts werden dieselben Fotografien nacheinander gezeigt, während die Musik erklingt.",
+      "Das Kotykiewicz-Harmonium von 1897 in {count} Fotografien: das ganze Instrument, seine Tasten und Register und sein Innenleben. Während des Konzerts wurden dieselben Fotografien nacheinander gezeigt, während die Musik erklang.",
     carousel: "Fotografien des Harmoniums von 1897",
     position: "Fotografie {n} von {total}",
     previous: "Vorherige Fotografie",
@@ -271,9 +271,6 @@ export const de: Dictionary = {
     goTo: "Fotografie {n} anzeigen",
     enlarge: "Fotografie vergrößern",
     close: "Schließen",
-    presentationHeading: "Präsentationsmodus",
-    presentationHint:
-      "Für die Projektion während des Konzerts: die Fotografien im Vollbild, eine nach der anderen — {count} Fotografien, insgesamt etwa {minutes} Minuten.",
     start: "Präsentation starten",
     resume: "Fortsetzen ab Fotografie {n}",
   },
@@ -353,10 +350,18 @@ export const de: Dictionary = {
     lede: "Jedes Programm ist als kuratiertes künstlerisches Erlebnis angelegt — eine gemeinsame musikalische Erzählung, die den Kontext jedes Werkes achtet.",
     upcoming: {
       heading: "Demnächst",
-      emptyTitle: "Die erste Saison wird gerade geschrieben.",
-      emptyText: "Termine und Programme erscheinen hier, sobald die Eröffnungssaison Gestalt annimmt.",
+      emptyTitle: "Neue Konzerte werden in Kürze angekündigt.",
       follow: "Dem Weg folgen",
       performersLabel: "Mitwirkende",
+      discoverMore: "Mehr über dieses Konzert erfahren",
+      concerts: [],
+    },
+    past: {
+      heading: "Vergangene Konzerte",
+      emptyTitle: "Das Archiv nimmt Gestalt an.",
+      emptyText: "Konzerte und Kooperationen werden hier veröffentlicht, während das Archiv wächst.",
+      performersLabel: "Mitwirkende",
+      programmeLabel: "Programm",
       discoverMore: "Mehr über dieses Konzert erfahren",
       concerts: [
         {
@@ -369,7 +374,7 @@ export const de: Dictionary = {
           subtitle: "Ein königliches Geschenk für Prizren und Kosovo",
           text: [
             "Ein Abend, der dem historischen Kotykiewicz-Harmonium von 1897 gewidmet ist — einem königlichen Geschenk Seiner Kaiserlichen und Königlichen Apostolischen Majestät, Kaiser Franz Joseph I., an Prizren.",
-            "Mit europäischer und albanischer Chormusik möchte das Konzert das öffentliche Bewusstsein für dieses bemerkenswerte Instrument, seine historische Bedeutung und die Wichtigkeit seiner Restaurierung und Erhaltung erneuern.",
+            "Mit europäischer und albanischer Chormusik wollte das Konzert das öffentliche Bewusstsein für dieses bemerkenswerte Instrument, seine historische Bedeutung und die Wichtigkeit seiner Restaurierung und Erhaltung erneuern.",
           ],
           partner:
             "In Zusammenarbeit mit der Botschaft von Ungarn in Prishtina und der Kathedrale von Prizren, mit Unterstützung der Gemeinde Prizren.",
@@ -382,20 +387,17 @@ export const de: Dictionary = {
             { name: "Magdalena Sedaj", role: "Klavier" },
             { name: "Emanuel Mates", role: "Künstlerischer Leiter & Dirigent" },
           ],
+          programme: [],
           tagline: "Die Vergangenheit bewahren. Den Klang wiederherstellen. Dem Erbe eine Zukunft geben.",
+          image: "/images/concerts/harmonium-1897/photo-04.webp",
+          imageAlt:
+            "Das Harmonium von 1897 in einem kahlen Raum, der Deckel aufgeklappt unter der messingnen Widmungstafel",
+          imageSize: [2560, 1707],
           poster: "/images/concerts/harmonium-1897-poster.webp",
           posterAlt:
             "Konzertplakat für Harmonium 1897: das Kotykiewicz-Harmonium von 1897 vor warmem cremefarbenem Hintergrund, unter den Logos der Ungarischen Botschaft in Prishtina, von vocisXultra und der Kathedrale von Prizren, mit der Ankündigung des Konzerts am 5. Dezember 2026 um 19:00 Uhr in der Kathedrale von Prizren, Eintritt frei",
+          posterSize: [1024, 1535],
         },
-      ],
-    },
-    past: {
-      heading: "Vergangene Konzerte",
-      emptyTitle: "Das Archiv nimmt Gestalt an.",
-      emptyText: "Konzerte und Kooperationen werden hier veröffentlicht, während das Archiv wächst.",
-      performersLabel: "Mitwirkende",
-      programmeLabel: "Programm",
-      concerts: [
         {
           date: "2026-11-03",
           dateLabel: "3. November 2026",
@@ -415,9 +417,11 @@ export const de: Dictionary = {
           image: "/images/concerts/hungarian-revolution-1956.webp",
           imageAlt:
             "Das vocisXultra Vokalensemble singt in der Kathedrale von Prishtina unter der Leitung von Emanuel Mates, die Bänke voll besetzt",
+          imageSize: [1320, 870],
           poster: "/images/concerts/hungarian-revolution-1956-poster.webp",
           posterAlt:
             "Konzertplakat der Botschaft von Ungarn: eine ungarische Fahne über einer Menschenmenge in Budapest 1956, mit der Ankündigung des Konzerts zum 70. Jahrestag der Ungarischen Revolution von 1956, 3. November 2026 um 20:00 Uhr, Kathedrale der heiligen Mutter Teresa, Prishtina",
+          posterSize: [1170, 1533],
         },
       ],
     },

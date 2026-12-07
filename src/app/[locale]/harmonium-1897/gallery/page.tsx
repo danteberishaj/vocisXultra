@@ -47,7 +47,7 @@ export default async function GalleryPage({
   const g = dict.gallery;
   const p = dict.presentation;
   const concertTitle =
-    dict.events.upcoming.concerts.find((c) => c.page === CONCERT)?.title ?? "";
+    dict.events.past.concerts.find((c) => c.page === CONCERT)?.title ?? "";
   // Only this language's captions travel to the browser.
   const photos = localizeGallery(locale);
 
@@ -106,8 +106,6 @@ export default async function GalleryPage({
                 goTo: g.goTo,
                 enlarge: g.enlarge,
                 close: g.close,
-                presentationHeading: g.presentationHeading,
-                presentationHint: g.presentationHint,
                 start: g.start,
                 resume: g.resume,
               }}

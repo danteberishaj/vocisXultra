@@ -260,7 +260,7 @@ export const sq: Dictionary = {
     back: "Kthehu te koncerti",
     heading: "Harmoniumi në fotografi",
     intro:
-      "Harmoniumi Kotykiewicz i vitit 1897 në {count} fotografi: instrumenti i plotë, tastet dhe regjistrat e tij, si dhe mekanizmi i brendshëm. Gjatë koncertit, të njëjtat fotografi shfaqen njëra pas tjetrës ndërsa interpretohet muzika.",
+      "Harmoniumi Kotykiewicz i vitit 1897 në {count} fotografi: instrumenti i plotë, tastet dhe regjistrat e tij, si dhe mekanizmi i brendshëm. Gjatë koncertit, të njëjtat fotografi u shfaqën njëra pas tjetrës ndërsa interpretohej muzika.",
     carousel: "Fotografi të harmoniumit të vitit 1897",
     position: "Fotografia {n} nga {total}",
     previous: "Fotografia e mëparshme",
@@ -271,9 +271,6 @@ export const sq: Dictionary = {
     goTo: "Shfaq fotografinë {n}",
     enlarge: "Zmadho fotografinë",
     close: "Mbyll",
-    presentationHeading: "Modaliteti i prezantimit",
-    presentationHint:
-      "Për projektim gjatë koncertit: fotografitë në ekran të plotë, njëra pas tjetrës — {count} fotografi, rreth {minutes} minuta gjithsej.",
     start: "Fillo prezantimin",
     resume: "Vazhdo nga fotografia {n}",
   },
@@ -353,10 +350,18 @@ export const sq: Dictionary = {
     lede: "Çdo program konceptohet si përvojë artistike e përzgjedhur — një rrëfim muzikor i përbashkët që respekton kontekstin e çdo vepre.",
     upcoming: {
       heading: "Së shpejti",
-      emptyTitle: "Sezoni i parë është duke u shkruar.",
-      emptyText: "Datat dhe programet shfaqen këtu ndërsa sezoni inaugurues merr formë.",
+      emptyTitle: "Koncertet e reja do të njoftohen së shpejti.",
       follow: "Ndiqeni rrugëtimin",
       performersLabel: "Interpretuesit",
+      discoverMore: "Zbulo më shumë për këtë koncert",
+      concerts: [],
+    },
+    past: {
+      heading: "Koncertet e kaluara",
+      emptyTitle: "Arkivi po merr formë.",
+      emptyText: "Koncertet dhe bashkëpunimet do të publikohen këtu ndërsa arkivi rritet.",
+      performersLabel: "Interpretuesit",
+      programmeLabel: "Programi",
       discoverMore: "Zbulo më shumë për këtë koncert",
       concerts: [
         {
@@ -369,7 +374,7 @@ export const sq: Dictionary = {
           subtitle: "Një dhuratë mbretërore për Prizrenin dhe Kosovën",
           text: [
             "Një mbrëmje kushtuar harmoniumit historik Kotykiewicz të vitit 1897 — një dhuratë mbretërore për Prizrenin nga Madhëria e Tij Perandorake dhe Mbretërore Apostolike, Perandori Franc Jozefi I.",
-            "Duke bashkuar muzikën korale evropiane dhe shqiptare, koncerti synon të rizgjojë vëmendjen e publikut për këtë instrument të jashtëzakonshëm, rëndësinë e tij historike dhe nevojën për restaurimin dhe ruajtjen e tij.",
+            "Duke bashkuar muzikën korale evropiane dhe shqiptare, koncerti synoi të rizgjonte vëmendjen e publikut për këtë instrument të jashtëzakonshëm, rëndësinë e tij historike dhe nevojën për restaurimin dhe ruajtjen e tij.",
           ],
           partner:
             "Në bashkëpunim me Ambasadën e Hungarisë në Prishtinë dhe Katedralen e Prizrenit, me mbështetjen e Komunës së Prizrenit.",
@@ -382,20 +387,17 @@ export const sq: Dictionary = {
             { name: "Magdalena Sedaj", role: "Piano" },
             { name: "Emanuel Mates", role: "Drejtor artistik dhe dirigjent" },
           ],
+          programme: [],
           tagline: "Të ruajmë të shkuarën. Të rikthejmë tingullin. T'i japim trashëgimisë një të ardhme.",
+          image: "/images/concerts/harmonium-1897/photo-04.webp",
+          imageAlt:
+            "Harmoniumi i vitit 1897 në një dhomë të zbrazët, me kapakun e ngritur nën pllakën prej tunxhi të përkushtimit",
+          imageSize: [2560, 1707],
           poster: "/images/concerts/harmonium-1897-poster.webp",
           posterAlt:
             "Posteri i koncertit Harmonium 1897: harmoniumi Kotykiewicz i vitit 1897 në një sfond krem të ngrohtë, nën logot e Ambasadës Hungareze në Prishtinë, vocisXultra dhe Katedrales së Prizrenit, që njofton koncertin më 5 dhjetor 2026 në orën 19:00 në Katedralen e Prizrenit, hyrja e lirë",
+          posterSize: [1024, 1535],
         },
-      ],
-    },
-    past: {
-      heading: "Koncertet e kaluara",
-      emptyTitle: "Arkivi po merr formë.",
-      emptyText: "Koncertet dhe bashkëpunimet do të publikohen këtu ndërsa arkivi rritet.",
-      performersLabel: "Interpretuesit",
-      programmeLabel: "Programi",
-      concerts: [
         {
           date: "2026-11-03",
           dateLabel: "3 nëntor 2026",
@@ -415,9 +417,11 @@ export const sq: Dictionary = {
           image: "/images/concerts/hungarian-revolution-1956.webp",
           imageAlt:
             "Ansambli Vokal vocisXultra duke kënduar në Katedralen e Prishtinës nën drejtimin e Emanuel Mates, me publikun që mbush bankat",
+          imageSize: [1320, 870],
           poster: "/images/concerts/hungarian-revolution-1956-poster.webp",
           posterAlt:
             "Posteri i koncertit nga Ambasada e Hungarisë: një flamur hungarez mbi një turmë të vitit 1956 në Budapest, që njofton koncertin në 70-vjetorin e Revolucionit Hungarez të vitit 1956, 3 nëntor 2026 në orën 20:00, Katedralja Shën Nëna Tereze, Prishtinë",
+          posterSize: [1170, 1533],
         },
       ],
     },
